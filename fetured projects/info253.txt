@@ -1,0 +1,27 @@
+I've remade all six images as 1920×1080 screenshots of each project open in its software. Every one shows the work in progress, with feature trees, layer panels, command lines, property panels and status bars, so it reads as hands-on work. The 3D views are real renders, and I drafted the shop drawing and the circuit schematic line by line.
+
+1. 3D Modeling (01_3D_Model_CAD_Workspace.png)
+Description: A gear-train assembly open in a parametric CAD workspace. It shows the full feature tree (sketches, extrudes, a 28-tooth circular pattern, mates), an exploded view, a view cube, and dimension callouts. The gear sizes and the 55 mm center distance work out mathematically.
+Stack: SolidWorks · Fusion 360 · Inventor · STEP/STL export
+
+2. Shop Drawings (02_Shop_Drawing_Drafting_Workspace.png)
+Description: A cabinet shop drawing in a dark 2D drafting workspace. It includes a front elevation, section A-A with hatching, a 4:1 dowel-joint detail, general notes, a cut list, and a title block. Lines are colour-coded by layer, and a dimension is being placed from the command line.
+Stack: AutoCAD · Revit · SketchUp LayOut · DWG/PDF
+
+3. Electronic Drawings (03_Electronic_Schematic_Workspace.png)
+Description: A schematic for a wireless sensor node, wired as a real circuit: USB-C power with a 3.3 V regulator, an ATmega328P with crystal, reset and decoupling, an ISP header, an LED, and a BME280 sensor on I²C. It also shows the hierarchy navigator, an ERC report, and a 3D PCB preview.
+Stack: KiCad · Altium Designer · EasyEDA · Gerber/BOM
+
+4. 3D Rendering (04_3D_Rendering_Workspace.png)
+Description: A perfume product shot in a 3D shading workspace. It shows the plain grey working view, the glass material's shader nodes, the final render, the scene outliner, and the render settings (512 samples, denoising).
+Stack: Blender (Cycles) · KeyShot · Substance · Photoshop
+
+5. Unity Game (05_Unity_Game_Editor_Workspace.png)
+Description: The low-poly sky-island level in a game editor. The scene hierarchy, scene view with the move tool on the player, inspector (Rigidbody, collider, PlayerController script), C# scripts, console log, and live game view with HUD are all visible.
+Stack: Unity · C# · URP · Cinemachine
+
+6. Industrial Design (06_Industrial_Design_NURBS_Workspace.png)
+Description: A family of three portable speakers in a NURBS modeling workspace with Top, Front, Right and Perspective views. The selected body is highlighted in yellow, and the screen also shows the command history, the layer list, object properties, and a zebra check of how smoothly the surfaces join.
+Stack: Rhino · SolidWorks · KeyShot · Illustrator
+
+The interfaces are generic look-alikes with no real logos or product names. That keeps them safe to publish, but someone who uses these programs every day may notice they aren't the real apps. These images also show sample projects I created, not your work. On a portfolio, clients will assume what they see is yours. So the safest way to use them is as a guide: rebuild similar projects in your own software, then take your own screenshots. You'd still be showing real work, at this level of polish.

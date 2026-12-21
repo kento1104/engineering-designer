@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>増田 健斗 ポートフォリオ</title>
+<meta name="claude:search" content="エンジニアリングデザイナーの個人ポートフォリオサイト。WebGLでリアルタイム描画される3Dのギアトレイン・アセンブリを回転・分解・ワイヤーフレーム表示で操作でき、3D CAD、製図、電子回路、CGレンダリング、ゲーム開発、プロダクトデザインの6作品を、完成品と作業画面を切り替えるフリップカードで閲覧できます。CADソフトの作業画面のような暗いトーンのデザインです。">
+<meta name="description" content="大阪を拠点に活動するエンジニアリングデザイナー、増田 健斗のポートフォリオ。3D CAD、製図、電子回路、CGレンダリング、ゲーム開発、プロダクトデザイン。">
+<meta property="og:title" content="増田 健斗｜エンジニアリングデザイナー">
+<meta property="og:description" content="3D CAD、製図、電子回路、CGレンダリング、ゲーム開発、プロダクトデザイン。">
+<meta property="og:image" content="assets/img/d-gear.jpg">
+<meta name="theme-color" content="#060d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060d12'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%234aa8ff' stroke-width='2.4' stroke-dasharray='3.2 2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2334e0b0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="増田 健斗　ページ上部へ">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d1c25"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#4aa8ff" stroke-width="2.4" stroke-dasharray="3.2 2"/><circle cx="16" cy="16" r="3" fill="#34e0b0"/></svg>
+    <span>増田 健斗</span>
+  </a>
+  <nav class="links" id="links" aria-label="セクション">
+    <a href="#works">作品</a>
+    <a href="#skills">スキル</a>
+    <a href="#process">プロセス</a>
+    <a href="#about">プロフィール</a>
+    <a href="#contact" class="cta">お問い合わせ</a>
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="メニューを開く"><span></span><span></span></button>
+</header>
+
+<main>
+
+<!-- ヒーロー -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span>エンジニアリングデザイナー・大阪</p>
+    <h1>増田 健斗<span class="roman" lang="en">Kento Masuda</span></h1>
+    <p class="lede">3D CAD、製図、電子回路、CGレンダリング、ゲーム開発、プロダクトデザイン。構想スケッチから、そのまま製作に渡せるデータまでを仕上げます。</p>
+    <div class="actions">
+      <a class="btn primary" href="#works">作品を見る</a>
+      <a class="btn" href="#contact">お問い合わせ</a>
+    </div>
+    <div class="figure">
+      <strong>6</strong>
+      <span>つの設計領域を横断：機構設計・製図・電子回路・CG・ゲーム・プロダクト</span>
+    </div>
+  </div>
+
+  <aside class="hud" aria-label="3Dモデルの表示設定">
+    <div class="hud-head">
+      <span>表示設定</span>
+      <span class="live"><i></i>リアルタイム</span>
+    </div>
+    <div class="toggles">
+      <button class="tg" data-mode="spin" aria-pressed="true"><i style="--c:var(--sewer)"></i>回転</button>
+      <button class="tg" data-mode="explode" aria-pressed="false"><i style="--c:var(--water)"></i>分解ビュー</button>
+      <button class="tg" data-mode="wire" aria-pressed="false"><i style="--c:var(--road)"></i>ワイヤー表示</button>
+      <button class="tg" data-mode="dims" aria-pressed="true"><i style="--c:var(--alert)"></i>寸法表示</button>
+    </div>
+    <label class="rpm" for="rpm">
+      <span>入力回転数</span>
+      <input type="range" id="rpm" min="0" max="30" step="0.5" value="8">
+    </label>
+    <dl class="readout">
+      <div><dt>ギア比</dt><dd>28 : 16</dd></div>
+      <div><dt>入力（28T）</dt><dd id="rpmIn">8.0 rpm</dd></div>
+      <div><dt>出力（16T）</dt><dd id="rpmOut">14.0 rpm</dd></div>
+      <div><dt>中心距離</dt><dd>55.00 mm</dd></div>
+    </dl>
+    <p class="hud-note">WebGLでリアルタイムに描画しています。モデルの周りをドラッグすると視点を回転できます。</p>
+  </aside>
+
+  <div id="labels" class="labels" aria-hidden="true"></div>
+  <a class="scroll-cue" href="#works" aria-label="作品へスクロール"><span></span></a>
+</section>
+
+<!-- 作品 -->
+<section class="band works" id="works">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>作品</h2>
+      <p>機構設計・製図・電子回路・CG・ゲーム・プロダクトの6領域から。各作品は、制作に使ったソフトウェアの作業画面に切り替えて見ることができます。</p>
+    </header>
+
+    <div class="dgrid">
+      <article class="dcard" style="--a:var(--water)">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-gear.jpg" alt="28枚歯の歯車がシャフトの上に分解表示され、青い16枚歯の歯車がベースプレート上にあるギアトレインのレンダリング" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-gear-ws.jpg" alt="フィーチャーツリー、合致、寸法の注記が表示されたパラメトリックCADの作業画面で開いたギアトレイン" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">機構設計（3D CAD）</p>
+          <h3>ギアトレイン・アセンブリ</h3>
+          <p>スケッチ、押し出し、28枚歯の円形パターン、合致拘束で構成した完全定義のアセンブリ。分解ビューで構成を見せています。28枚と16枚の歯車は、中心距離55 mmで正しく噛み合うよう計算しています。</p>
+          <ul class="chips"><li>SolidWorks</li><li>Fusion 360</li><li>Inventor</li><li>STEP / STL 出力</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+
+      <article class="dcard" style="--a:var(--road)">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-cabinet.jpg" alt="棚と2段の引き出しを備えたキャビネットのレンダリングと、小さな製作図面" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-cabinet-ws.jpg" alt="正面図、A-A断面図、接合部の詳細図、表題欄が描かれたダークテーマの2D製図画面" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">製作図面</p>
+          <h3>キャビネット製作図</h3>
+          <p>正面図、ハッチング入りのA-A断面図、4:1のダボ接合詳細図、注記、部材表、表題欄までを一式で作図。線はレイヤーごとに色分けし、工房でそのまま使える図面に仕上げています。</p>
+          <ul class="chips"><li>AutoCAD</li><li>Revit</li><li>SketchUp LayOut</li><li>DWG / PDF</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+
+      <article class="dcard" style="--a:var(--sewer)">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-sensor.jpg" alt="マイコンと部品が実装された緑色の基板のクローズアップと、小さな回路図" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-sensor-ws.jpg" alt="階層ナビゲーター、ERCレポート、3D基板プレビューが表示された回路図エディターのワイヤレスセンサーノード" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">電子回路・PCB</p>
+          <h3>ワイヤレスセンサーノード</h3>
+          <p>USB-C給電と3.3 Vレギュレータ、水晶・リセット・デカップリングを備えたATmega328P、ISPヘッダ、状態表示LED、I²C接続のBME280センサーで構成。ERCをクリアし、3D基板プレビューまで確認しています。</p>
+          <ul class="chips"><li>KiCad</li><li>Altium Designer</li><li>EasyEDA</li><li>Gerber / BOM</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+
+      <article class="dcard" style="--a:#f4b183">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-perfume.jpg" alt="パールと淡いピンクのアーチに囲まれた、金色のキャップの琥珀色の香水瓶のフォトリアルなレンダリング" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-perfume-ws.jpg" alt="グレーの作業ビュー、ガラスのシェーダーノード、最終レンダーが並ぶ3Dシェーディング画面の香水シーン" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">CG・ビジュアライゼーション</p>
+          <h3>香水ボトルのプロダクトレンダー</h3>
+          <p>ガラスのマテリアルをシェーダーノードで一から組み、PBRマテリアルとスタジオライティングで構図を演出。512サンプルとデノイズでレンダリングしています。</p>
+          <ul class="chips"><li>Blender Cycles</li><li>KeyShot</li><li>Substance</li><li>Photoshop</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+
+      <article class="dcard" style="--a:#ffd25a">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-island.jpg" alt="プレイヤーキャラクター、針葉樹、体力バー、コインカウンター、クエスト表示があるローポリの空島ゲーム画面" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-island-ws.jpg" alt="ヒエラルキー、シーンビュー、インスペクター、スクリプト、コンソール、ゲームビューが並ぶゲームエディター上の空島ステージ" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">ゲーム開発</p>
+          <h3>空島アドベンチャー</h3>
+          <p>ローポリで表現した浮遊島のステージ。足場アクション、収集アイテム、クエストHUDを実装し、プレイヤーはRigidbody・コライダー・C#のコントローラーで制御。モバイルとPC向けにビルドしています。</p>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>URP</li><li>Cinemachine</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+
+      <article class="dcard" style="--a:var(--alert)">
+        <div class="stage"><div class="flip">
+          <div class="face front"><img src="assets/img/d-speaker.jpg" alt="リング状のグリルと天面ボタンを持つ、グレー・セージ・ホワイトの3台のポータブルスピーカー" width="1600" height="1000" loading="lazy"></div>
+          <div class="face back"><img src="assets/img/d-speaker-ws.jpg" alt="4分割ビューポート、レイヤー一覧、ゼブラ解析が表示されたNURBSモデリング画面のスピーカー" width="1920" height="1080" loading="lazy"></div>
+        </div></div>
+        <div class="dbody">
+          <p class="dk">プロダクトデザイン</p>
+          <h3>ポータブルスピーカー・シリーズ</h3>
+          <p>コンセプトスケッチからCMFまで、3色展開のスピーカーをデザイン。量産を見据えたNURBSサーフェスで、面のつながりはゼブラ解析で確認しています。</p>
+          <ul class="chips"><li>Rhino</li><li>SolidWorks</li><li>KeyShot</li><li>Illustrator</li></ul>
+          <div class="dact"><button class="flipbtn" aria-pressed="false">作業画面を見る</button><button class="zoom">拡大</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- スキル -->
+<section class="band caps" id="skills">
+  <div class="wrap caps-grid">
+    <div class="stack3d" aria-hidden="true">
+      <div class="stack-in" id="stack">
+        <div class="plate" data-p="0" style="--z:0"><span>3D CAD</span></div>
+        <div class="plate" data-p="1" style="--z:1"><span>製図</span></div>
+        <div class="plate" data-p="2" style="--z:2"><span>電子回路</span></div>
+        <div class="plate" data-p="3" style="--z:3"><span>CG</span></div>
+        <div class="plate" data-p="4" style="--z:4"><span>ゲーム</span></div>
+      </div>
+    </div>
+    <div class="caps-copy">
+      <header class="sec-head">
+        <h2>レイヤーのように重なるスキル</h2>
+        <p>形と寸法を決める3D CADを土台に、図面、回路、CG、ゲームへと同じデータを展開していきます。</p>
+      </header>
+      <ol class="layers" id="layers">
+        <li data-p="4" tabindex="0"><h3>ゲーム開発</h3><p>Unity、C#、URP、Cinemachine</p></li>
+        <li data-p="3" tabindex="0"><h3>CG・レンダリング</h3><p>Blender（Cycles）、KeyShot、Substance、Photoshop、Illustrator</p></li>
+        <li data-p="2" tabindex="0"><h3>電子回路・PCB設計</h3><p>KiCad、Altium Designer、EasyEDA、Gerber・BOM出力</p></li>
+        <li data-p="1" tabindex="0"><h3>製図・図面作成</h3><p>AutoCAD、Revit、SketchUp LayOut、DWG・PDF出力</p></li>
+        <li data-p="0" tabindex="0"><h3>3D CAD・プロダクトデザイン</h3><p>SolidWorks、Fusion 360、Inventor、Rhino、STEP・STL出力</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- プロセス -->
+<section class="band process" id="process">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>構想から、作れるデータまで</h2>
+      <p>領域が変わっても、仕事の進め方は同じです。最初のスケッチから、現場に渡す最後のファイルまでを一続きで仕上げます。</p>
+    </header>
+    <ol class="steps">
+      <li style="--c:var(--water)"><span class="node"></span><h3>構想</h3><p>スケッチと要件整理で、方向性を決める。</p></li>
+      <li style="--c:var(--sewer)"><span class="node"></span><h3>モデリング</h3><p>3D CADやNURBSで、形と寸法を詰める。</p></li>
+      <li style="--c:var(--road)"><span class="node"></span><h3>図面化</h3><p>製作図、回路図、部材表に落とし込む。</p></li>
+      <li style="--c:var(--alert)"><span class="node"></span><h3>ビジュアライズ</h3><p>レンダリングやゲーム画面で完成像を共有する。</p></li>
+      <li style="--c:var(--ink)"><span class="node"></span><h3>出力・製作</h3><p>STEP・DWG・Gerber・ビルドで現場へ渡す。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- プロフィール -->
+<section class="band about" id="about">
+  <div class="wrap about-grid">
+    <figure class="portrait">
+      <div class="frame"><img src="assets/img/avatar.jpg" alt="増田 健斗のポートレート" width="720" height="720" loading="lazy"></div>
+      <figcaption><span>34.70° N, 135.57° E</span><span>大阪</span></figcaption>
+    </figure>
+    <div class="about-copy">
+      <h2>プロフィール</h2>
+      <p>大阪を拠点に活動するエンジニアリングデザイナー、増田 健斗（Kento Masuda）です。機構の3D CAD、製作図面、電子回路、CGレンダリング、ゲーム開発、プロダクトデザインを横断し、アイデアを「作れる」「動かせる」形に落とし込むことを大切にしています。</p>
+      <p>ひとつの領域にとどまらず、設計の意図をモデル、図面、回路、ビジュアルまで一貫して伝えられることが強みです。</p>
+      <dl class="facts">
+        <div><dt>職種</dt><dd>エンジニアリングデザイナー</dd></div>
+        <div><dt>拠点</dt><dd>大阪</dd></div>
+        <div><dt>専門領域</dt><dd>3D CAD、製図、電子回路、CG、ゲーム、プロダクト</dd></div>
+        <div><dt>主なツール</dt><dd>SolidWorks、AutoCAD、KiCad、Blender、Unity ほか</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>お問い合わせ</h2>
+      <p>機構設計、製図、回路設計、CG、ゲーム開発など、お気軽にご相談ください。メールでのご連絡がいちばん確実です。</p>
+    </header>
+    <ul class="channels">
+      <li class="main">
+        <span class="ch">メール</span>
+        <a class="val" href="mailto:kentoMasuta0828@tacidglad.com" lang="en">kentoMasuta0828@tacidglad.com</a>
+        <button class="copy" data-copy="kentoMasuta0828@tacidglad.com">コピー</button>
+      </li>
+      <li>
+        <span class="ch">GitHub</span>
+        <a class="val" href="https://github.com/hosi110622" target="_blank" rel="noopener" lang="en">github.com/hosi110622</a>
+        <button class="copy" data-copy="https://github.com/hosi110622">コピー</button>
+      </li>
+      <li>
+        <span class="ch">WhatsApp</span>
+        <a class="val" href="https://wa.me/817041302303" target="_blank" rel="noopener">+81 70-4130-2303</a>
+        <button class="copy" data-copy="+817041302303">コピー</button>
+      </li>
+      <li>
+        <span class="ch">Telegram</span>
+        <a class="val" href="https://t.me/onyo828" target="_blank" rel="noopener" lang="en">@onyo828</a>
+        <button class="copy" data-copy="@onyo828">コピー</button>
+      </li>
+      <li>
+        <span class="ch">Discord</span>
+        <span class="val" lang="en">kento0828</span>
+        <button class="copy" data-copy="kento0828">コピー</button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 増田 健斗（Kento Masuda）</span>
+    <span>3DモデルはThree.js（WebGL）でリアルタイム描画しています</span>
+    <a href="#top">ページ上部へ ↑</a>
+  </div>
+</footer>
+
+<dialog id="lb" class="lb" aria-label="画像ビューア">
+  <button class="lb-x" id="lbClose" aria-label="閉じる">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="前の画像">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" aria-label="次の画像">→</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/gears.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
